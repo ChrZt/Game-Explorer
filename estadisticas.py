@@ -88,33 +88,3 @@ def calcular_promedio(encabezado, datos, campo):
         return None
     return suma / cantidad
 
-
-def mostrar_estadisticas(encabezado, datos, campo):
-    """Imprime máximo, mínimo (con empates) y promedio del campo indicado."""
-    if campo not in CAMPOS_NUMERICOS:
-        print(f"Campo no válido. Opciones: {', '.join(CAMPOS_NUMERICOS)}")
-        return
-
-    maximo, juegos_max = buscar_maximo(encabezado, datos, campo)
-    minimo, juegos_min = buscar_minimo(encabezado, datos, campo)
-    promedio = calcular_promedio(encabezado, datos, campo)
-
-    if maximo is None:
-        print(f"No hay datos válidos en '{campo}'.")
-        return
-
-    print(f"\nEstadísticas de '{campo}'")
-    print(f"Máximo ({formatear_valor(campo, maximo)}):")
-    for nombre, valor in juegos_max:
-        print(f"  ({nombre}, {valor})")
-    print(f"Mínimo ({formatear_valor(campo, minimo)}):")
-    for nombre, valor in juegos_min:
-        print(f"  ({nombre}, {valor})")
-    print(f"Promedio: {round(promedio, 2)}")
-
-
-if __name__ == "__main__":
-    # Prueba rápida
-    encabezado, datos = cargar_datos('video_games_sales.csv')
-    for campo in CAMPOS_NUMERICOS:
-        mostrar_estadisticas(encabezado, datos, campo)
