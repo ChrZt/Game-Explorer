@@ -12,10 +12,14 @@ def buscar_termino(datos, termino):
 def main():
     encabezado, datos = cargar_datos('video_games_sales.csv')
 
-    termino = input("Ingrese un término a buscar: ").strip()
-    if not termino:
-        print("Debe ingresar un término.")
-        return
+    while True:
+        termino = input("Ingrese un término a buscar: ").strip()
+
+        if not termino:
+            print("Debe ingresar un término.")
+            continue
+
+        break
 
     filas, cantidad = buscar_termino(datos, termino)
 
