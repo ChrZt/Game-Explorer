@@ -1,5 +1,4 @@
 # DataLab
-ayuda porfavor
 DataLab — Sistema de consulta de videojuegos
 
 Descripción del proyecto
