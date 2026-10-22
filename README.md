@@ -1,2 +1,39 @@
 # DataLab
 ayuda porfavor
+DataLab — Sistema de consulta de videojuegos
+
+Descripción del proyecto
+
+DataLab es una aplicación desarrollada en Python que permite consultar y analizar información sobre videojuegos almacenada en un archivo CSV. La aplicación cuenta con una interfaz de consola que facilita la navegación entre las diferentes opciones disponibles.
+
+Objetivo
+
+Facilitar la búsqueda, visualización y análisis de datos de videojuegos mediante funciones de consulta y cálculos estadísticos básicos.
+
+Funcionalidades
+
+La interfaz cuenta con cinco opciones principales. La primera permite mostrar los primeros diez registros de videojuegos cargados. La segunda permite buscar videojuegos mediante un término de búsqueda, encontrando coincidencias en los datos sin distinguir entre mayúsculas y minúsculas. La tercera permite consultar estadísticas de un campo numérico seleccionado, incluyendo su valor máximo, mínimo y promedio, así como los videojuegos asociados a los valores máximos y mínimos. La cuarta muestra la cantidad total de videojuegos cargados desde el archivo CSV. La quinta permite salir del programa.
+
+Organización de los archivos
+
+El proyecto está organizado en varios archivos de Python. El archivo menu.py contiene el menú principal y gestiona la interacción con el usuario. El archivo datos.py se encarga de cargar la información del archivo CSV. El archivo busqueda.py contiene las funciones necesarias para buscar términos dentro de los registros. El archivo estadisticas.py realiza los cálculos de máximos, mínimos y promedios. El archivo agrupado.py contiene una función para agrupar y contar registros por categoría. El archivo video_games_sales.csv almacena los datos utilizados por la aplicación. Si se configura como punto de entrada, el archivo main.py permite iniciar la interfaz.
+
+Tecnologías utilizadas
+
+Para el desarrollo del proyecto se utiliza Python como lenguaje de programación, archivos CSV para almacenar los datos y Git y GitHub para gestionar las versiones del código y facilitar el trabajo colaborativo.
+
+Requisitos
+
+Para ejecutar la aplicación es necesario tener Python instalado, contar con los archivos del proyecto en la carpeta correspondiente y disponer del archivo video_games_sales.csv en la ubicación esperada por el programa.
+
+Instalación y ejecución
+
+Para iniciar la aplicación, se debe abrir una terminal en la carpeta del proyecto y ejecutar el comando python menu.py. Si el archivo main.py está configurado para iniciar la interfaz, también se podrá ejecutar mediante el comando python main.py. Una vez iniciado el programa, el usuario puede seleccionar una opción del menú e introducir la información solicitada.
+
+Funcionamiento general
+
+Al iniciar la aplicación, el programa carga los datos almacenados en el archivo CSV. Posteriormente, muestra un menú con las diferentes funcionalidades disponibles. El usuario puede consultar los registros, buscar coincidencias, calcular estadísticas y conocer la cantidad total de videojuegos. Los resultados se presentan directamente en la consola.
+
+Consideraciones
+
+El funcionamiento de las consultas depende de la estructura y el contenido del archivo CSV. Para realizar correctamente los cálculos estadísticos, los campos seleccionados deben contener valores numéricos válidos. La función de agrupación por categoría está disponible en el archivo agrupado.py, pero solo formará parte de las opciones de la interfaz si se integra explícitamente en el menú.
