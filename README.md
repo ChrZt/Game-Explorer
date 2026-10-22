@@ -36,3 +36,8 @@ Al iniciar la aplicación, el programa carga los datos almacenados en el archivo
 Consideraciones
 
 El funcionamiento de las consultas depende de la estructura y el contenido del archivo CSV. Para realizar correctamente los cálculos estadísticos, los campos seleccionados deben contener valores numéricos válidos. La función de agrupación por categoría está disponible en el archivo agrupado.py, pero solo formará parte de las opciones de la interfaz si se integra explícitamente en el menú.
+<<<<<<< HEAD
+=======
+uwu
+67
+>>>>>>> 13296cc9d426c1472e5f4d21be53528daf76ab51
