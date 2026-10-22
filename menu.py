@@ -140,7 +140,7 @@ def menu_agrupacion(encabezado, datos):
 
     indice = int(opcion) + 1
 
-    if indice < 0 or indice >= 6:
+    if indice < 2 or indice >= 6:
         print("Opción fuera de rango.")
         return
 
