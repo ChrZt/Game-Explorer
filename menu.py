@@ -1,5 +1,3 @@
-
-import os
 from datos import cargar_datos
 from busqueda import buscar_termino
 from agrupado import agrupar_por_categoria
@@ -8,13 +6,6 @@ from estadisticas import (
     buscar_maximo,
     buscar_minimo,
     calcular_promedio
-)
-
-
-# Ruta del archivo CSV
-RUTA = os.path.join(
-    os.path.dirname(__file__),
-    "video_games_sales.csv"
 )
 
 
@@ -34,8 +25,7 @@ def mostrar_menu():
 def mostrar_videojuegos(encabezado, datos):
     print(f"\nTotal de videojuegos: {len(datos)}")
 
-    # Mostrar los primeros 10 registros
-    for fila in datos[:10]:
+    for fila in datos:
         print("-" * 42)
 
         for columna, valor in zip(encabezado, fila):
@@ -129,8 +119,6 @@ def menu_estadisticas(encabezado, datos):
     for nombre, valor in juegos_minimos[:10]:
         print(f"  - {nombre}: {valor}")
 
-    if len(juegos_minimos) > 10:
-        print(f"  ... y {len(juegos_minimos) - 10} juegos más.")
 
     print(f"\nPromedio: {promedio:.2f}")
 
@@ -138,8 +126,11 @@ def menu_estadisticas(encabezado, datos):
 def menu_agrupacion(encabezado, datos):
     print("\n--- AGRUPAR VIDEOJUEGOS ---")
 
-    for i, columna in enumerate(encabezado, start=1):
-        print(f"{i}. {columna}")
+    print("Campos disponibles para agrupar:")
+    print("1. Platform")
+    print("2. Year_of_Release")
+    print("3. Genre")
+    print("4. Publisher")
 
     opcion = input("Selecciona una columna: ").strip()
 
@@ -147,9 +138,9 @@ def menu_agrupacion(encabezado, datos):
         print("Debes introducir un número.")
         return
 
-    indice = int(opcion) - 1
+    indice = int(opcion) + 1
 
-    if indice < 0 or indice >= len(encabezado):
+    if indice < 0 or indice >= 6:
         print("Opción fuera de rango.")
         return
 
@@ -165,16 +156,15 @@ def menu_agrupacion(encabezado, datos):
 
     print(f"\nResultados agrupados por {categoria}:")
 
-    for nombre, cantidad in grupos[:15]:
+    for nombre, cantidad in grupos:
         print(f"{nombre}: {cantidad} videojuegos")
 
-    if len(grupos) > 15:
-        print(f"Se muestran 15 de {len(grupos)} grupos.")
+
 
 
 def ejecutar_menu():
     try:
-        encabezado, datos = cargar_datos(RUTA)
+        encabezado, datos = cargar_datos("video_games_sales.csv")
         encabezado = [col.strip().lower() for col in encabezado]
     except FileNotFoundError:
         print("Error: no se encontró el archivo CSV.")
@@ -213,10 +203,6 @@ def ejecutar_menu():
                     for columna, valor in zip(encabezado, fila):
                         print(f"{columna}: {valor}")
 
-                if cantidad > 10:
-                    print(
-                        f"\nSe muestran 10 de {cantidad} resultados."
-                    )
 
 
         elif opcion == "3":
