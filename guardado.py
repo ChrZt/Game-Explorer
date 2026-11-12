@@ -5,7 +5,6 @@ def guardar_datos(nombre_archivo, encabezado, datos):
         os.makedirs("guardados")
     with open(os.path.join("guardados", nombre_archivo), 'x', newline='', encoding='utf-8') as archivo:
         escritor = csv.writer(archivo)
-        print(datos)
         escritor.writerow(encabezado)
         escritor.writerows(datos)
 

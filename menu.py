@@ -2,6 +2,7 @@ from datos import cargar_datos
 from busqueda import buscar_termino
 from agrupado import agrupar_por_categoria
 from guardado import guardar_datos, cargar_datos1
+from historial import historial, mostrar_historial
 from estadisticas import (
     CAMPOS_NUMERICOS,
     buscar_maximo,
@@ -20,7 +21,8 @@ def mostrar_menu():
     print("4. Agrupar videojuegos")
     print("5. Consultar cantidad de videojuegos")
     print("6. Cargar datos desde archivo CSV")
-    print("7. Salir")
+    print("7. Ver historial de búsquedas")
+    print("8. Salir")
     print("=" * 42)
 def menu_guardado(resultados, encabezado):
     while True:
@@ -232,6 +234,7 @@ def ejecutar_menu():
                     for columna, valor in zip(encabezado, fila):
                         print(f"{columna}: {valor}")
                 menu_guardado(resultados, encabezado)
+                historial(termino, cantidad)
         elif opcion == "3":
             menu_estadisticas(encabezado, datos)
 
@@ -248,9 +251,10 @@ def ejecutar_menu():
             if not nombre_archivo.endswith('.csv'):
                 print("El nombre del archivo debe terminar con '.csv'.")
                 continue
-            print(f"\nDatos cargados desde '{nombre_archivo}'.")
             cargar_datos1(nombre_archivo)
         elif opcion == "7":
+            mostrar_historial()
+        elif opcion == "8":
             print("\nGracias por utilizar DataLab.")
             break
 
