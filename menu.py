@@ -1,6 +1,7 @@
 from datos import cargar_datos
 from busqueda import buscar_termino
 from agrupado import agrupar_por_categoria
+from guardado import guardar_datos, cargar_datos1
 from estadisticas import (
     CAMPOS_NUMERICOS,
     buscar_maximo,
@@ -18,9 +19,31 @@ def mostrar_menu():
     print("3. Consultar estadísticas")
     print("4. Agrupar videojuegos")
     print("5. Consultar cantidad de videojuegos")
-    print("6. Salir")
+    print("6. Cargar datos desde archivo CSV")
+    print("7. Salir")
     print("=" * 42)
+def menu_guardado(resultados, encabezado):
+    while True:
+        print("Desea guardar los resultados en un archivo CSV? (s/n)")
+        guardar = input().strip().lower()
 
+        if guardar == 's':
+            nombre_archivo = input(
+                "Ingrese el nombre del archivo (con extensión .csv): "
+            ).strip()
+
+            if not nombre_archivo.endswith('.csv'):
+                print("El nombre del archivo debe terminar con '.csv'.")
+            else:
+                guardar_datos(nombre_archivo, encabezado, resultados)
+                print(f"Resultados guardados en '{nombre_archivo}'.")
+                break
+
+        elif guardar == 'n':
+            break
+
+        else:
+            print("Respuesta inválida. Ingresa 's' o 'n'.")
 
 def mostrar_videojuegos(encabezado, datos):
     print(f"\nTotal de videojuegos: {len(datos)}")
@@ -107,21 +130,25 @@ def menu_estadisticas(encabezado, datos):
     if maximo is None or minimo is None or promedio is None:
         print("No hay valores numéricos válidos para este campo.")
         return
-
+    nuevos_datos={"Maximos":{}, "Minimos":{}, "Promedio":promedio}
     print(f"Máximo: {maximo}")
     for nombre, valor in juegos_maximos[:10]:
         print(f"  - {nombre}: {valor}")
-
+        nuevos_datos["Maximos"]={nombre:valor}
     if len(juegos_maximos) > 10:
         print(f"  ... y {len(juegos_maximos) - 10} juegos más.")
-
     print(f"\nMínimo: {minimo}")
     for nombre, valor in juegos_minimos[:10]:
         print(f"  - {nombre}: {valor}")
+        nuevos_datos["Minimos"]={nombre:valor}
 
 
     print(f"\nPromedio: {promedio:.2f}")
-
+    print(nuevos_datos)
+    nuevos_encabezados = ["Minimo", "Maximo", "Promedio"]
+    nuevos_datos1=[[nuevos_datos["Minimos"], nuevos_datos["Maximos"], nuevos_datos["Promedio"]]]
+    print(nuevos_datos1)
+    menu_guardado(nuevos_datos1, nuevos_encabezados)
 
 def menu_agrupacion(encabezado, datos):
     print("\n--- AGRUPAR VIDEOJUEGOS ---")
@@ -158,6 +185,8 @@ def menu_agrupacion(encabezado, datos):
 
     for nombre, cantidad in grupos:
         print(f"{nombre}: {cantidad} videojuegos")
+    nuevos_encabezados = [categoria, "Cantidad"]
+    menu_guardado(grupos, nuevos_encabezados)
 
 
 
@@ -202,9 +231,7 @@ def ejecutar_menu():
 
                     for columna, valor in zip(encabezado, fila):
                         print(f"{columna}: {valor}")
-
-
-
+                menu_guardado(resultados, encabezado)
         elif opcion == "3":
             menu_estadisticas(encabezado, datos)
 
@@ -213,8 +240,17 @@ def ejecutar_menu():
 
         elif opcion == "5":
             print(f"\nTotal de videojuegos: {len(datos)}")
-
         elif opcion == "6":
+            nombre_archivo = input(
+                "\nIngresa el nombre del archivo CSV a cargar: "
+            ).strip()
+
+            if not nombre_archivo.endswith('.csv'):
+                print("El nombre del archivo debe terminar con '.csv'.")
+                continue
+            print(f"\nDatos cargados desde '{nombre_archivo}'.")
+            cargar_datos1(nombre_archivo)
+        elif opcion == "7":
             print("\nGracias por utilizar DataLab.")
             break
 
