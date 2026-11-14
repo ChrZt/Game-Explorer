@@ -3,6 +3,13 @@ from busqueda import buscar_termino
 from agrupado import agrupar_por_categoria
 from guardado import guardar_datos, cargar_datos1
 from historial import historial, mostrar_historial
+from comparacion import (
+    listar_publishers,
+    buscar_publisher,
+    filiales_de,
+    comparar_publishers,
+    resultado_a_filas
+)
 from estadisticas import (
     CAMPOS_NUMERICOS,
     buscar_maximo,
@@ -22,7 +29,8 @@ def mostrar_menu():
     print("5. Consultar cantidad de videojuegos")
     print("6. Cargar datos desde archivo CSV")
     print("7. Ver historial de búsquedas")
-    print("8. Salir")
+    print("8. Comparar publishers")
+    print("9. Salir")
     print("=" * 42)
 def menu_guardado(resultados, encabezado):
     while True:
@@ -193,6 +201,87 @@ def menu_agrupacion(encabezado, datos):
 
 
 
+def imprimir_tabla(encabezado, filas):
+    print(f"{encabezado[0]:<28}{str(encabezado[1])[:30]:<32}{str(encabezado[2])[:30]:<32}")
+    print("-" * 92)
+    for fila in filas:
+        print(f"{fila[0]:<28}{str(fila[1])[:30]:<32}{str(fila[2])[:30]:<32}")
+
+
+def pedir_publisher(publishers, top, excluido):
+    """Pide un publisher por número (del top) o por nombre. None = cancelar."""
+    while True:
+        entrada = input("Número o nombre del publisher (0 para cancelar): ").strip()
+
+        if entrada == "0":
+            return None
+        if not entrada:
+            print("Debes escribir un número o un nombre.")
+            continue
+
+        if entrada.isdigit():
+            indice = int(entrada) - 1
+            if indice < 0 or indice >= len(top):
+                print("Número fuera de rango.")
+                continue
+            nombre = top[indice][0]
+        else:
+            exacto, parciales = buscar_publisher(publishers, entrada)
+            if exacto is None:
+                if not parciales:
+                    print("No se encontró ningún publisher con ese nombre.")
+                else:
+                    print("No hay un publisher con ese nombre exacto. Coincidencias:")
+                    for nombre_p, cantidad in parciales[:10]:
+                        print(f"  - {nombre_p} ({cantidad} juegos)")
+                    if len(parciales) > 10:
+                        print(f"  ... y {len(parciales) - 10} más.")
+                    print("Escribe el nombre completo de uno de ellos.")
+                continue
+            nombre = exacto
+            if nombre.lower() != entrada.lower():
+                print(f"'{entrada}' es filial de {nombre}; se compara como {nombre}.")
+
+        if nombre == excluido:
+            print("Elige un publisher distinto al primero.")
+            continue
+        return nombre
+
+
+def menu_comparacion(encabezado, datos):
+    publishers = listar_publishers(encabezado, datos)
+    top = publishers[:20]
+
+    print("\n--- COMPARAR PUBLISHERS ---")
+    print("Empresas con más juegos (las filiales se suman a su empresa principal):")
+    for i, (nombre, cantidad) in enumerate(top, start=1):
+        filiales = filiales_de(nombre)
+        if filiales:
+            print(f"{i}. {nombre} ({cantidad} juegos, incluye {len(filiales)} filial(es))")
+        else:
+            print(f"{i}. {nombre} ({cantidad} juegos)")
+    print(f"(Hay {len(publishers)} empresas en total; puedes escribir el nombre de cualquiera)")
+
+    print("\nPrimer publisher:")
+    publisher1 = pedir_publisher(publishers, top, None)
+    if publisher1 is None:
+        return
+
+    print("\nSegundo publisher:")
+    publisher2 = pedir_publisher(publishers, top, publisher1)
+    if publisher2 is None:
+        return
+
+    est1, est2 = comparar_publishers(encabezado, datos, publisher1, publisher2)
+    nuevos_encabezados, filas = resultado_a_filas(est1, est2)
+
+    print()
+    imprimir_tabla(nuevos_encabezados, filas)
+
+    historial(f"comparar {publisher1} vs {publisher2}", est1['cantidad'] + est2['cantidad'])
+    menu_guardado(filas, nuevos_encabezados)
+
+
 def ejecutar_menu():
     try:
         encabezado, datos = cargar_datos("video_games_sales.csv")
@@ -255,6 +344,8 @@ def ejecutar_menu():
         elif opcion == "7":
             mostrar_historial()
         elif opcion == "8":
+            menu_comparacion(encabezado, datos)
+        elif opcion == "9":
             print("\nGracias por utilizar DataLab.")
             break
 
