@@ -22,3 +22,15 @@ def cargar_datos1(nombre_archivo):
     except FileNotFoundError:
         print(f"El archivo '{nombre_archivo}' no se encontró en la carpeta 'guardados'.")
         return None, None
+def exportar_csv(ruta, encabezado, datos):
+    with open(ruta, 'w', newline='', encoding='utf-8') as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(encabezado)
+        escritor.writerows(datos)
+
+def exportar_csv(ruta, encabezado, datos):
+    with open(ruta, 'w', newline='', encoding='utf-8-sig') as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(encabezado)
+        escritor.writerows(datos)
+
